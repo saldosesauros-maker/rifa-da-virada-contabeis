@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rifa da Virada • 1ª Turma Ciências Contábeis UFAC</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #faf8f5;
-      /* Efeito bokeh luminoso champanhe, branco e ouro */
       background-image: 
         radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.22) 0%, transparent 28%),
         radial-gradient(circle at 88% 12%, rgba(234, 197, 94, 0.25) 0%, transparent 32%),
@@ -24,21 +24,18 @@
 
     .font-title { font-family: 'Cinzel', serif; }
 
-    /* Texto Dourado Metálico */
     .gold-text {
       background: linear-gradient(135deg, #996515 0%, #d4af37 35%, #b38728 65%, #7c510e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Números escuros com brilho glitter dourado */
     .glitter-dark {
       background: linear-gradient(145deg, #27272a 0%, #18181b 50%, #3f3f46 100%);
       border: 1.5px solid #d4af37;
       box-shadow: 0 4px 12px rgba(180, 135, 40, 0.18);
     }
 
-    /* Botão Dourado Festivo */
     .btn-gold {
       background: linear-gradient(90deg, #b38728 0%, #e6c252 50%, #b38728 100%);
       background-size: 200% auto;
@@ -48,7 +45,6 @@
     }
     .btn-gold:hover { background-position: right center; transform: translateY(-1px); }
 
-    /* Estilo dos Botões de Números (Estilo Assentos) */
     .cota-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
     
     .cota-disponivel {
@@ -66,7 +62,7 @@
 
     .cota-selecionada {
       background: linear-gradient(145deg, #27272a 0%, #09090b 100%);
-      border: 2px solid #ec4899; /* Detalhe rosa Contábeis UFAC */
+      border: 2px solid #ec4899;
       color: #fde047;
       font-weight: 800;
       transform: scale(1.07);
@@ -81,7 +77,6 @@
       position: relative;
     }
 
-    /* Detalhe decorativo de folha de ouro nos cantos */
     .gold-foil-corner {
       background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(234,197,94,0.15) 50%, transparent 75%);
     }
@@ -89,7 +84,6 @@
 </head>
 <body class="pb-32 relative overflow-x-hidden">
 
-  <!-- Manchas decorativas estilo folha de ouro nos cantos superiores -->
   <div class="fixed -top-16 -left-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
   <div class="fixed -top-16 -right-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
 
@@ -109,17 +103,19 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3 bg-amber-50/90 border border-amber-300/80 px-4 py-1.5 rounded-full shadow-xs">
-        <span class="text-xs text-stone-600 font-medium">Valor da cota:</span>
-        <span id="valor-unitario-badge" class="text-base font-extrabold text-emerald-700">R$ 10,00</span>
+      <div class="flex items-center gap-2 bg-amber-50/90 border border-amber-300/80 px-4 py-1.5 rounded-full shadow-xs">
+        <span class="text-xs text-stone-700 font-bold">1 número:</span>
+        <span class="text-sm font-extrabold text-emerald-700">R$ 3,00</span>
+        <span class="text-amber-400">|</span>
+        <span class="text-xs text-pink-600 font-bold">2 números:</span>
+        <span class="text-sm font-extrabold text-emerald-700">R$ 5,00</span>
       </div>
     </div>
   </header>
 
-  <!-- Banner Principal Estilo Réveillon -->
+  <!-- Banner Principal -->
   <section class="max-w-5xl mx-auto px-4 pt-6 pb-4 relative z-10">
     <div class="rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/70 p-6 sm:p-8 shadow-xl shadow-amber-900/5 relative overflow-hidden">
-      <!-- Círculos de luz bokeh internos -->
       <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-amber-200/30 blur-xl pointer-events-none"></div>
       <div class="absolute right-24 top-4 w-20 h-20 rounded-full bg-pink-200/30 blur-lg pointer-events-none"></div>
 
@@ -132,11 +128,10 @@
             Vire o ano com sorte e celebre nossa conquista!
           </h2>
           <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-            Selecione seus números da sorte no painel abaixo. Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, suas cotas são travadas automaticamente e você recebe seu cartão comprovante por e-mail.
+            Selecione seus números da sorte no painel abaixo (<strong>1 por R$ 3,00</strong> ou <strong>2 por R$ 5,00</strong>). Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, seus números são travados automaticamente e você recebe seu cartão comprovante por e-mail.
           </p>
         </div>
 
-        <!-- Selo decorativo 2027 / Virada -->
         <div class="shrink-0 flex flex-col items-center justify-center bg-gradient-to-b from-amber-50 to-amber-100/70 border border-amber-300 rounded-2xl p-4 text-center shadow-inner">
           <span class="font-title text-xs uppercase tracking-widest text-amber-800 font-bold">Sorteio</span>
           <span class="font-title text-3xl font-black gold-text my-0.5">VIRADA</span>
@@ -144,7 +139,7 @@
         </div>
       </div>
       
-      <!-- Legenda estilo cinema -->
+      <!-- Legenda -->
       <div class="flex flex-wrap items-center gap-5 mt-6 pt-4 border-t border-amber-200/70 text-xs font-semibold text-stone-700">
         <div class="flex items-center gap-2">
           <span class="w-6 h-6 rounded-lg cota-disponivel inline-block"></span>
@@ -166,23 +161,25 @@
   <main class="max-w-5xl mx-auto px-4 mt-3 relative z-10">
     <div id="loading" class="bg-white/80 border border-amber-200 rounded-2xl text-center py-14 px-4 shadow-sm">
       <div class="inline-block w-10 h-10 border-4 border-amber-400 border-t-pink-500 rounded-full animate-spin mb-3"></div>
-      <p class="text-stone-700 font-semibold text-sm">Buscando números da sorte na planilha...</p>
+      <p class="text-stone-700 font-semibold text-sm">Carregando números da sorte...</p>
     </div>
 
     <div id="grid-numeros" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5 hidden">
-      <!-- Números inseridos via JS -->
     </div>
   </main>
 
-  <!-- Barra Flutuante Inferior (Resumo do Carrinho) -->
+  <!-- Barra Flutuante Inferior -->
   <div id="barra-carrinho" class="fixed bottom-0 left-0 right-0 bg-white/95 border-t-2 border-amber-400 backdrop-blur-lg p-4 transform translate-y-full transition-transform duration-300 z-40 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <div>
         <div class="text-xs text-stone-600 font-medium">
-          Cotas selecionadas (<span id="qtd-selecionada" class="text-pink-600 font-extrabold">0</span>): 
+          <span id="label-qtd-numeros">Números selecionados</span> (<span id="qtd-selecionada" class="text-pink-600 font-extrabold">0</span>): 
           <span id="lista-selecionados" class="text-zinc-900 font-bold"></span>
         </div>
-        <div class="text-2xl font-black gold-text" id="total-pagar">R$ 0,00</div>
+        <div class="flex items-baseline gap-2">
+          <div class="text-2xl font-black gold-text" id="total-pagar">R$ 0,00</div>
+          <span id="detalhe-desconto" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full hidden"></span>
+        </div>
       </div>
       <button onclick="abrirModalCheckout()" class="w-full sm:w-auto btn-gold font-extrabold px-8 py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer">
         Avançar para Pagamento ➔
@@ -214,8 +211,8 @@
 
         <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-300/80 mt-4">
           <div class="flex justify-between text-xs text-stone-600 mb-1">
-            <span>Cotas escolhidas:</span>
-            <span id="modal-cotas" class="text-zinc-900 font-bold"></span>
+            <span>Números escolhidos (<span id="modal-qtd">0</span>):</span>
+            <span id="modal-numeros" class="text-zinc-900 font-bold text-right max-w-[200px]"></span>
           </div>
           <div class="flex justify-between text-base font-black text-emerald-700 pt-2 border-t border-amber-200">
             <span>Total a pagar:</span>
@@ -230,32 +227,93 @@
     </div>
   </div>
 
-  <script>
-    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT IMPLANTADO (terminada em /exec)
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSqgRznuk4maLXDOB_DzX2A7x45_zX0MtpyZNNZp1MwwqKGgMVXTP5jK294yY0DXc9cQ/exec";
+  <!-- Modal de Pós-Compra / Mensagem Motivacional de Ano Novo -->
+  <div id="modal-sucesso" class="fixed inset-0 bg-zinc-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white border-2 border-amber-400 rounded-3xl max-w-md w-full p-7 text-center relative shadow-2xl overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-200/40 rounded-full blur-xl pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-pink-200/40 rounded-full blur-xl pointer-events-none"></div>
 
-    let valorUnitario = 10.00;
+      <div class="w-16 h-16 mx-auto rounded-full glitter-dark flex items-center justify-center text-3xl mb-4 shadow-lg">
+        🎆
+      </div>
+
+      <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+        Pagamento Confirmado!
+      </span>
+
+      <h3 class="font-title text-2xl font-black gold-text mb-3">
+        Feliz Ano Novo & Boa Sorte!
+      </h3>
+
+      <p class="text-sm text-stone-700 leading-relaxed mb-4">
+        Que este novo ciclo chegue trazendo saúde, prosperidade, conquistas e portas abertas para todos os seus sonhos! ✨
+      </p>
+
+      <div class="bg-amber-50/90 border border-amber-300/80 rounded-2xl p-4 mb-5 text-xs text-stone-700 leading-relaxed">
+        Seus números já estão garantidos e enviamos o seu cartão comprovante para o seu <strong>e-mail</strong>. Muito obrigado por fazer parte da história da <strong>1ª Turma de Ciências Contábeis da UFAC</strong>! 🥂🎓
+      </div>
+
+      <button onclick="fecharModalSucesso()" class="w-full btn-gold font-extrabold py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer">
+        Voltar ao Quadro de Números
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLZmaZwY7-pQsnx6N6jL2kI7fXgBkEYhvz7OwfGFET6m1zq1z7NZcDlzJqtJBNW-D8UQ/exec";
+
+    let precoUnitario = 3.00;
+    let precoPar = 5.00;
     let selecionados = new Set();
+
+    // Fogos sutis de Ano Novo no clique do número
+    function dispararFogosSutis(elemento) {
+      if (typeof confetti !== "function") return;
+      const rect = elemento.getBoundingClientRect();
+      const x = (rect.left + rect.width / 2) / window.innerWidth;
+      const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+      confetti({
+        particleCount: 18,
+        spread: 50,
+        startVelocity: 16,
+        scalar: 0.65,
+        ticks: 45,
+        gravity: 0.8,
+        origin: { x: x, y: y },
+        colors: ['#d4af37', '#fde047', '#ec4899', '#ffffff'],
+        disableForReducedMotion: true
+      });
+    }
+
+    // Fogos festivos para a conclusão da compra
+    function dispararFogosCelebracao() {
+      if (typeof confetti !== "function") return;
+      confetti({
+        particleCount: 55,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#d4af37', '#fde047', '#ec4899', '#10b981', '#ffffff']
+      });
+    }
+
+    // Cálculo: 1 = R$3 | 2 = R$5 | 3 = R$8 | 4 = R$10...
+    function calcularValorCombo(qtd) {
+      const pares = Math.floor(qtd / 2);
+      const avulso = qtd % 2;
+      return (pares * precoPar) + (avulso * precoUnitario);
+    }
 
     async function carregarNumeros() {
       const loadingDiv = document.getElementById("loading");
       
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("COLE_SUA_URL")) {
-        loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">⚠️ Atenção: Cole a URL do Google Apps Script na variável APPS_SCRIPT_URL do código.</p>`;
-        return;
-      }
-
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const data = await res.json();
         
         if (data.status === "success") {
-          if (!data.numeros || data.numeros.length === 0) {
-            loadingDiv.innerHTML = `<p class="text-amber-800 font-bold text-sm">Nenhum número encontrado na aba "Numeros" da planilha. Preencha de 001 a 100 com status DISPONIVEL.</p>`;
-            return;
-          }
-          valorUnitario = data.valorUnitario;
-          document.getElementById("valor-unitario-badge").innerText = valorUnitario.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          if (data.precoUnitario) precoUnitario = data.precoUnitario;
+          if (data.precoPar) precoPar = data.precoPar;
           renderizarGrade(data.numeros);
         } else {
           loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">Erro retornado pelo servidor: ${data.message || 'Erro desconhecido'}</p>`;
@@ -263,7 +321,7 @@
       } catch (err) {
         loadingDiv.innerHTML = `
           <p class="text-red-600 font-bold text-sm mb-1">Não foi possível carregar os números.</p>
-          <p class="text-stone-600 text-xs">Verifique se a implantação do Apps Script está publicada para <strong>"Qualquer pessoa"</strong> e se a aba <strong>"Numeros"</strong> existe na planilha.</p>
+          <p class="text-stone-600 text-xs">Verifique se a nova versão do Apps Script foi implantada para <strong>"Qualquer pessoa"</strong>.</p>
         `;
       }
     }
@@ -302,6 +360,7 @@
         selecionados.add(num);
         btn.classList.remove("cota-disponivel");
         btn.classList.add("cota-selecionada");
+        dispararFogosSutis(btn);
       }
       atualizarBarraCarrinho();
     }
@@ -309,13 +368,25 @@
     function atualizarBarraCarrinho() {
       const barra = document.getElementById("barra-carrinho");
       const arr = Array.from(selecionados).sort();
+      const qtd = arr.length;
       
-      if (arr.length > 0) {
+      if (qtd > 0) {
         barra.classList.remove("translate-y-full");
-        document.getElementById("qtd-selecionada").innerText = arr.length;
+        document.getElementById("label-qtd-numeros").innerText = qtd === 1 ? "Número selecionado" : "Números selecionados";
+        document.getElementById("qtd-selecionada").innerText = qtd;
         document.getElementById("lista-selecionados").innerText = arr.join(", ");
-        const total = (arr.length * valorUnitario).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        document.getElementById("total-pagar").innerText = total;
+        
+        const valorFinal = calcularValorCombo(qtd);
+        document.getElementById("total-pagar").innerText = valorFinal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        const badgeDesconto = document.getElementById("detalhe-desconto");
+        const pares = Math.floor(qtd / 2);
+        if (pares > 0) {
+          badgeDesconto.classList.remove("hidden");
+          badgeDesconto.innerText = `Desconto combo aplicado (-R$ ${pares},00)`;
+        } else {
+          badgeDesconto.classList.add("hidden");
+        }
       } else {
         barra.classList.add("translate-y-full");
       }
@@ -323,8 +394,10 @@
 
     function abrirModalCheckout() {
       const arr = Array.from(selecionados).sort();
-      document.getElementById("modal-cotas").innerText = arr.join(", ");
-      document.getElementById("modal-total").innerText = (arr.length * valorUnitario).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const valorFinal = calcularValorCombo(arr.length);
+      document.getElementById("modal-qtd").innerText = arr.length;
+      document.getElementById("modal-numeros").innerText = arr.join(", ");
+      document.getElementById("modal-total").innerText = valorFinal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
       document.getElementById("modal-checkout").classList.remove("hidden");
       document.getElementById("modal-checkout").classList.add("flex");
     }
@@ -332,6 +405,24 @@
     function fecharModalCheckout() {
       document.getElementById("modal-checkout").classList.add("hidden");
       document.getElementById("modal-checkout").classList.remove("flex");
+    }
+
+    function fecharModalSucesso() {
+      document.getElementById("modal-sucesso").classList.add("hidden");
+      document.getElementById("modal-sucesso").classList.remove("flex");
+      // Limpa os parâmetros da URL para não reabrir ao atualizar
+      window.history.replaceState({}, document.title, window.location.pathname);
+      carregarNumeros();
+    }
+
+    function verificarRetornoPagamento() {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get("status") || params.get("collection_status");
+      if (status === "approved") {
+        document.getElementById("modal-sucesso").classList.remove("hidden");
+        document.getElementById("modal-sucesso").classList.add("flex");
+        setTimeout(dispararFogosCelebracao, 300);
+      }
     }
 
     async function processarPagamento(e) {
@@ -371,6 +462,7 @@
     }
 
     carregarNumeros();
+    verificarRetornoPagamento();
   </script>
 </body>
 </html>
