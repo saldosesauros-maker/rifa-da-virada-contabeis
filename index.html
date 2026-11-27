@@ -240,7 +240,7 @@
     async function carregarNumeros() {
       const loadingDiv = document.getElementById("loading");
       
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbwSqgRznuk4maLXDOB_DzX2A7x45_zX0MtpyZNNZp1MwwqKGgMVXTP5jK294yY0DXc9cQ/exec")) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("COLE_SUA_URL")) {
         loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">⚠️ Atenção: Cole a URL do Google Apps Script na variável APPS_SCRIPT_URL do código.</p>`;
         return;
       }
