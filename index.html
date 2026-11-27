@@ -5,112 +5,168 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rifa da Virada • 1ª Turma Ciências Contábeis UFAC</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060d1f;
+      background-color: #faf8f5;
+      /* Efeito bokeh luminoso champanhe, branco e ouro */
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(0, 155, 58, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(244, 114, 182, 0.12) 0%, transparent 50%);
-      color: #f8fafc;
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(234, 197, 94, 0.25) 0%, transparent 32%),
+        radial-gradient(circle at 75% 45%, rgba(255, 255, 255, 0.95) 0%, transparent 25%),
+        radial-gradient(circle at 25% 65%, rgba(212, 175, 55, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.14) 0%, transparent 35%),
+        linear-gradient(180deg, #ffffff 0%, #f5efe6 50%, #efe6d8 100%);
+      color: #1e293b;
+      min-height: 100vh;
     }
+
     .font-title { font-family: 'Cinzel', serif; }
-    .gold-gradient {
-      background: linear-gradient(135deg, #d4af37 0%, #fcf6ba 45%, #b38728 100%);
+
+    /* Texto Dourado Metálico */
+    .gold-text {
+      background: linear-gradient(135deg, #996515 0%, #d4af37 35%, #b38728 65%, #7c510e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .btn-gold {
-      background: linear-gradient(90deg, #d4af37 0%, #f3d06b 50%, #d4af37 100%);
-      background-size: 200% auto;
-      transition: 0.4s;
+
+    /* Números escuros com brilho glitter dourado */
+    .glitter-dark {
+      background: linear-gradient(145deg, #27272a 0%, #18181b 50%, #3f3f46 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(180, 135, 40, 0.18);
     }
-    .btn-gold:hover { background-position: right center; }
-    
-    /* Estilo dos assentos/números */
+
+    /* Botão Dourado Festivo */
+    .btn-gold {
+      background: linear-gradient(90deg, #b38728 0%, #e6c252 50%, #b38728 100%);
+      background-size: 200% auto;
+      color: #18181b;
+      transition: 0.4s;
+      box-shadow: 0 6px 20px rgba(179, 135, 40, 0.35);
+    }
+    .btn-gold:hover { background-position: right center; transform: translateY(-1px); }
+
+    /* Estilo dos Botões de Números (Estilo Assentos) */
     .cota-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    
     .cota-disponivel {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(0, 155, 58, 0.5);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #d4af37;
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(180, 135, 40, 0.12);
     }
     .cota-disponivel:hover {
-      border-color: #d4af37;
+      background: #fffbeb;
+      border-color: #996515;
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 6px 14px rgba(212, 175, 55, 0.3);
     }
+
     .cota-selecionada {
-      background: linear-gradient(135deg, #009b3a 0%, #006b3f 100%);
-      border: 2px solid #f472b6; /* Detalhe rosa Contábeis UFAC */
-      color: #ffffff;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 100%);
+      border: 2px solid #ec4899; /* Detalhe rosa Contábeis UFAC */
+      color: #fde047;
       font-weight: 800;
-      transform: scale(1.06);
-      box-shadow: 0 0 15px rgba(244, 114, 182, 0.45);
+      transform: scale(1.07);
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
     }
+
     .cota-indisponivel {
-      background: rgba(30, 41, 59, 0.35);
-      border: 1px solid rgba(71, 85, 105, 0.3);
-      color: #475569;
+      background: rgba(226, 232, 240, 0.55);
+      border: 1px solid #cbd5e1;
+      color: #94a3b8;
       cursor: not-allowed;
       position: relative;
     }
+
+    /* Detalhe decorativo de folha de ouro nos cantos */
+    .gold-foil-corner {
+      background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(234,197,94,0.15) 50%, transparent 75%);
+    }
   </style>
 </head>
-<body class="min-h-screen pb-32">
+<body class="pb-32 relative overflow-x-hidden">
 
-  <!-- Cabeçalho Festivo -->
-  <header class="border-b border-yellow-500/20 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <!-- Manchas decorativas estilo folha de ouro nos cantos superiores -->
+  <div class="fixed -top-16 -left-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
+  <div class="fixed -top-16 -right-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
+
+  <!-- Cabeçalho -->
+  <header class="border-b border-amber-300/60 bg-white/80 backdrop-blur-md sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-yellow-500 p-[2px]">
-          <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-lg">🥂</div>
+        <div class="w-11 h-11 rounded-full glitter-dark flex items-center justify-center text-xl shadow-md">
+          🥂
         </div>
         <div>
-          <span class="text-[11px] uppercase tracking-widest text-pink-400 font-semibold block">1ª Turma de Ciências Contábeis • UFAC</span>
-          <h1 class="font-title text-xl sm:text-2xl font-black gold-gradient tracking-wide">RIFA DA VIRADA</h1>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+            <span class="text-[11px] uppercase tracking-widest text-pink-600 font-bold">1ª Turma de Ciências Contábeis • UFAC</span>
+          </div>
+          <h1 class="font-title text-2xl sm:text-3xl font-black gold-text tracking-wider leading-none mt-0.5">RIFA DA VIRADA</h1>
         </div>
       </div>
-      <div class="text-center sm:text-right">
-        <span class="text-xs text-slate-400 block">Valor por cota</span>
-        <span id="valor-unitario-badge" class="text-lg font-bold text-emerald-400">R$ 10,00</span>
+
+      <div class="flex items-center gap-3 bg-amber-50/90 border border-amber-300/80 px-4 py-1.5 rounded-full shadow-xs">
+        <span class="text-xs text-stone-600 font-medium">Valor da cota:</span>
+        <span id="valor-unitario-badge" class="text-base font-extrabold text-emerald-700">R$ 10,00</span>
       </div>
     </div>
   </header>
 
-  <!-- Banner Objetivo -->
-  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4">
-    <div class="rounded-2xl bg-gradient-to-r from-emerald-950/80 via-slate-900/90 to-slate-950 border border-yellow-500/30 p-5 sm:p-6 relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl"></div>
-      <h2 class="text-lg sm:text-xl font-bold text-white mb-1">Comece o ano com o pé direito e ajude nossa formatura! 🎓✨</h2>
-      <p class="text-sm text-slate-300 leading-relaxed">
-        Escolha seus números da sorte no painel abaixo. Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, seus números são bloqueados automaticamente e você recebe seu cartão comprovante por e-mail.
-      </p>
+  <!-- Banner Principal Estilo Réveillon -->
+  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4 relative z-10">
+    <div class="rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/70 p-6 sm:p-8 shadow-xl shadow-amber-900/5 relative overflow-hidden">
+      <!-- Círculos de luz bokeh internos -->
+      <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-amber-200/30 blur-xl pointer-events-none"></div>
+      <div class="absolute right-24 top-4 w-20 h-20 rounded-full bg-pink-200/30 blur-lg pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-pink-100 text-pink-700 border border-pink-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            ✨ Edição Especial de Formatura
+          </span>
+          <h2 class="font-title text-2xl sm:text-3xl font-extrabold text-zinc-900 leading-tight mb-2">
+            Vire o ano com sorte e celebre nossa conquista!
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            Selecione seus números da sorte no painel abaixo. Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, suas cotas são travadas automaticamente e você recebe seu cartão comprovante por e-mail.
+          </p>
+        </div>
+
+        <!-- Selo decorativo 2027 / Virada -->
+        <div class="shrink-0 flex flex-col items-center justify-center bg-gradient-to-b from-amber-50 to-amber-100/70 border border-amber-300 rounded-2xl p-4 text-center shadow-inner">
+          <span class="font-title text-xs uppercase tracking-widest text-amber-800 font-bold">Sorteio</span>
+          <span class="font-title text-3xl font-black gold-text my-0.5">VIRADA</span>
+          <span class="text-[11px] font-semibold text-pink-600">Contábeis UFAC</span>
+        </div>
+      </div>
       
       <!-- Legenda estilo cinema -->
-      <div class="flex flex-wrap items-center gap-4 mt-4 pt-4 border-t border-white/10 text-xs">
+      <div class="flex flex-wrap items-center gap-5 mt-6 pt-4 border-t border-amber-200/70 text-xs font-semibold text-stone-700">
         <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded cota-disponivel inline-block"></span>
+          <span class="w-6 h-6 rounded-lg cota-disponivel inline-block"></span>
           <span>Disponível</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded cota-selecionada inline-block"></span>
-          <span>Selecionado</span>
+          <span class="w-6 h-6 rounded-lg cota-selecionada inline-block"></span>
+          <span>Selecionado por você</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded cota-indisponivel flex items-center justify-center text-[10px] font-bold text-pink-400/70">✕</span>
-          <span>Indisponível / Pago</span>
+          <span class="w-6 h-6 rounded-lg cota-indisponivel flex items-center justify-center text-xs font-black text-pink-500">✕</span>
+          <span>Indisponível / Vendido</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Grade de Números -->
-  <main class="max-w-5xl mx-auto px-4 mt-2">
-    <div id="loading" class="text-center py-16">
-      <div class="inline-block w-10 h-10 border-4 border-yellow-400 border-t-pink-400 rounded-full animate-spin mb-3"></div>
-      <p class="text-slate-300 text-sm">Carregando quadro de números da sorte...</p>
+  <main class="max-w-5xl mx-auto px-4 mt-3 relative z-10">
+    <div id="loading" class="bg-white/80 border border-amber-200 rounded-2xl text-center py-14 px-4 shadow-sm">
+      <div class="inline-block w-10 h-10 border-4 border-amber-400 border-t-pink-500 rounded-full animate-spin mb-3"></div>
+      <p class="text-stone-700 font-semibold text-sm">Buscando números da sorte na planilha...</p>
     </div>
 
     <div id="grid-numeros" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5 hidden">
@@ -119,55 +175,55 @@
   </main>
 
   <!-- Barra Flutuante Inferior (Resumo do Carrinho) -->
-  <div id="barra-carrinho" class="fixed bottom-0 left-0 right-0 bg-slate-950/95 border-t border-pink-400/40 backdrop-blur-lg p-4 transform translate-y-full transition-transform duration-300 z-40">
+  <div id="barra-carrinho" class="fixed bottom-0 left-0 right-0 bg-white/95 border-t-2 border-amber-400 backdrop-blur-lg p-4 transform translate-y-full transition-transform duration-300 z-40 shadow-[0_-10px_25px_rgba(0,0,0,0.08)]">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <div>
-        <div class="text-xs text-slate-400">
-          Selecionados (<span id="qtd-selecionada" class="text-pink-400 font-bold">0</span>): 
-          <span id="lista-selecionados" class="text-white font-semibold"></span>
+        <div class="text-xs text-stone-600 font-medium">
+          Cotas selecionadas (<span id="qtd-selecionada" class="text-pink-600 font-extrabold">0</span>): 
+          <span id="lista-selecionados" class="text-zinc-900 font-bold"></span>
         </div>
-        <div class="text-xl font-black text-yellow-400" id="total-pagar">R$ 0,00</div>
+        <div class="text-2xl font-black gold-text" id="total-pagar">R$ 0,00</div>
       </div>
-      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto btn-gold text-slate-950 font-extrabold px-8 py-3.5 rounded-xl shadow-lg text-sm uppercase tracking-wider cursor-pointer">
+      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto btn-gold font-extrabold px-8 py-3.5 rounded-xl text-sm uppercase tracking-wider cursor-pointer">
         Avançar para Pagamento ➔
       </button>
     </div>
   </div>
 
   <!-- Modal de Checkout -->
-  <div id="modal-checkout" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-yellow-500/40 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
-      <button onclick="fecharModalCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+  <div id="modal-checkout" class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white border-2 border-amber-300 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="fecharModalCheckout()" class="absolute top-4 right-5 text-stone-400 hover:text-zinc-900 text-2xl font-bold">&times;</button>
       
-      <span class="text-[11px] uppercase tracking-wider text-pink-400 font-bold">Finalizar Reserva</span>
-      <h3 class="text-xl font-bold text-white mb-4">Seus Dados para o Comprovante</h3>
+      <span class="text-[11px] uppercase tracking-wider text-pink-600 font-bold">Finalizar Reserva</span>
+      <h3 class="font-title text-xl font-extrabold text-zinc-900 mb-4">Seus Dados para o Comprovante</h3>
       
       <form id="form-checkout" onsubmit="processarPagamento(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs text-slate-300 mb-1">Nome Completo *</label>
-          <input type="text" id="input-nome" required placeholder="Ex: Maria Silva" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Nome Completo *</label>
+          <input type="text" id="input-nome" required placeholder="Ex: Maria Silva" class="w-full bg-amber-50/40 border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 focus:outline-none focus:border-pink-500">
         </div>
         <div>
-          <label class="block text-xs text-slate-300 mb-1">E-mail (onde enviaremos seu cartão com os números) *</label>
-          <input type="email" id="input-email" required placeholder="seuemail@exemplo.com" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+          <label class="block text-xs font-bold text-stone-700 mb-1">E-mail (para receber seu cartão com os números) *</label>
+          <input type="email" id="input-email" required placeholder="seuemail@exemplo.com" class="w-full bg-amber-50/40 border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 focus:outline-none focus:border-pink-500">
         </div>
         <div>
-          <label class="block text-xs text-slate-300 mb-1">WhatsApp / Telefone *</label>
-          <input type="tel" id="input-telefone" required placeholder="(68) 99999-9999" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+          <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp / Telefone *</label>
+          <input type="tel" id="input-telefone" required placeholder="(68) 99999-9999" class="w-full bg-amber-50/40 border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 focus:outline-none focus:border-pink-500">
         </div>
 
-        <div class="bg-slate-950/80 rounded-xl p-3.5 border border-emerald-500/30 mt-4">
-          <div class="flex justify-between text-xs text-slate-400 mb-1">
+        <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-300/80 mt-4">
+          <div class="flex justify-between text-xs text-stone-600 mb-1">
             <span>Cotas escolhidas:</span>
-            <span id="modal-cotas" class="text-white font-semibold"></span>
+            <span id="modal-cotas" class="text-zinc-900 font-bold"></span>
           </div>
-          <div class="flex justify-between text-base font-bold text-yellow-400 pt-2 border-t border-slate-800">
+          <div class="flex justify-between text-base font-black text-emerald-700 pt-2 border-t border-amber-200">
             <span>Total a pagar:</span>
             <span id="modal-total"></span>
           </div>
         </div>
 
-        <button type="submit" id="btn-pagar" class="w-full btn-gold text-slate-950 font-extrabold py-3.5 rounded-xl mt-2 text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+        <button type="submit" id="btn-pagar" class="w-full btn-gold font-extrabold py-3.5 rounded-xl mt-2 text-sm uppercase tracking-wider cursor-pointer">
           Pagar com PIX ou Cartão (Mercado Pago)
         </button>
       </form>
@@ -175,24 +231,40 @@
   </div>
 
   <script>
-    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT IMPLANTADO
+    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT IMPLANTADO (terminada em /exec)
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSqgRznuk4maLXDOB_DzX2A7x45_zX0MtpyZNNZp1MwwqKGgMVXTP5jK294yY0DXc9cQ/exec";
 
     let valorUnitario = 10.00;
     let selecionados = new Set();
 
     async function carregarNumeros() {
+      const loadingDiv = document.getElementById("loading");
+      
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbwSqgRznuk4maLXDOB_DzX2A7x45_zX0MtpyZNNZp1MwwqKGgMVXTP5jK294yY0DXc9cQ/exec")) {
+        loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">⚠️ Atenção: Cole a URL do Google Apps Script na variável APPS_SCRIPT_URL do código.</p>`;
+        return;
+      }
+
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const data = await res.json();
         
         if (data.status === "success") {
+          if (!data.numeros || data.numeros.length === 0) {
+            loadingDiv.innerHTML = `<p class="text-amber-800 font-bold text-sm">Nenhum número encontrado na aba "Numeros" da planilha. Preencha de 001 a 100 com status DISPONIVEL.</p>`;
+            return;
+          }
           valorUnitario = data.valorUnitario;
           document.getElementById("valor-unitario-badge").innerText = valorUnitario.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
           renderizarGrade(data.numeros);
+        } else {
+          loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">Erro retornado pelo servidor: ${data.message || 'Erro desconhecido'}</p>`;
         }
       } catch (err) {
-        document.getElementById("loading").innerHTML = `<p class="text-red-400">Erro ao carregar números. Verifique a conexão.</p>`;
+        loadingDiv.innerHTML = `
+          <p class="text-red-600 font-bold text-sm mb-1">Não foi possível carregar os números.</p>
+          <p class="text-stone-600 text-xs">Verifique se a implantação do Apps Script está publicada para <strong>"Qualquer pessoa"</strong> e se a aba <strong>"Numeros"</strong> existe na planilha.</p>
+        `;
       }
     }
 
@@ -205,14 +277,13 @@
         btn.type = "button";
         
         if (item.status === "DISPONIVEL") {
-          btn.className = "cota-btn cota-disponivel h-12 rounded-xl font-bold text-sm flex items-center justify-center cursor-pointer";
+          btn.className = "cota-btn cota-disponivel h-12 rounded-xl font-extrabold text-sm flex items-center justify-center cursor-pointer";
           btn.innerText = item.numero;
           btn.onclick = () => toggleNumero(item.numero, btn);
         } else {
-          // Vendido ou Reservado exibe com X de indisponível
           btn.className = "cota-indisponivel h-12 rounded-xl font-bold text-sm flex items-center justify-center";
           btn.disabled = true;
-          btn.innerHTML = `<span class="opacity-40">${item.numero}</span><span class="absolute text-pink-500 text-lg font-black">✕</span>`;
+          btn.innerHTML = `<span class="opacity-45">${item.numero}</span><span class="absolute text-pink-500 text-lg font-black">✕</span>`;
         }
         
         grid.appendChild(btn);
@@ -285,12 +356,11 @@
         const data = await res.json();
 
         if (data.status === "success" && data.init_point) {
-          // Redireciona para o ambiente seguro do Mercado Pago (PIX Copia e Cola, Crédito ou Débito)
           window.location.href = data.init_point;
         } else {
           alert(data.message || "Erro ao iniciar pagamento. Tente novamente.");
           fecharModalCheckout();
-          carregarNumeros(); // Atualiza a grade caso alguém tenha comprado antes
+          carregarNumeros();
         }
       } catch (err) {
         alert("Falha de comunicação com o servidor.");
