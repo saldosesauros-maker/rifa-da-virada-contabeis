@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa da Virada • 1ª Turma Ciências Contábeis UFAC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060d1f;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 155, 58, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(244, 114, 182, 0.12) 0%, transparent 50%);
+      color: #f8fafc;
+    }
+    .font-title { font-family: 'Cinzel', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #fcf6ba 45%, #b38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #d4af37 0%, #f3d06b 50%, #d4af37 100%);
+      background-size: 200% auto;
+      transition: 0.4s;
+    }
+    .btn-gold:hover { background-position: right center; }
+    
+    /* Estilo dos assentos/números */
+    .cota-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cota-disponivel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(0, 155, 58, 0.5);
+      color: #e2e8f0;
+    }
+    .cota-disponivel:hover {
+      border-color: #d4af37;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+    }
+    .cota-selecionada {
+      background: linear-gradient(135deg, #009b3a 0%, #006b3f 100%);
+      border: 2px solid #f472b6; /* Detalhe rosa Contábeis UFAC */
+      color: #ffffff;
+      font-weight: 800;
+      transform: scale(1.06);
+      box-shadow: 0 0 15px rgba(244, 114, 182, 0.45);
+    }
+    .cota-indisponivel {
+      background: rgba(30, 41, 59, 0.35);
+      border: 1px solid rgba(71, 85, 105, 0.3);
+      color: #475569;
+      cursor: not-allowed;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-32">
+
+  <!-- Cabeçalho Festivo -->
+  <header class="border-b border-yellow-500/20 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-yellow-500 p-[2px]">
+          <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-lg">🥂</div>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-pink-400 font-semibold block">1ª Turma de Ciências Contábeis • UFAC</span>
+          <h1 class="font-title text-xl sm:text-2xl font-black gold-gradient tracking-wide">RIFA DA VIRADA</h1>
+        </div>
+      </div>
+      <div class="text-center sm:text-right">
+        <span class="text-xs text-slate-400 block">Valor por cota</span>
+        <span id="valor-unitario-badge" class="text-lg font-bold text-emerald-400">R$ 10,00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Objetivo -->
+  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4">
+    <div class="rounded-2xl bg-gradient-to-r from-emerald-950/80 via-slate-900/90 to-slate-950 border border-yellow-500/30 p-5 sm:p-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl"></div>
+      <h2 class="text-lg sm:text-xl font-bold text-white mb-1">Comece o ano com o pé direito e ajude nossa formatura! 🎓✨</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Escolha seus números da sorte no painel abaixo. Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, seus números são bloqueados automaticamente e você recebe seu cartão comprovante por e-mail.
+      </p>
+      
+      <!-- Legenda estilo cinema -->
+      <div class="flex flex-wrap items-center gap-4 mt-4 pt-4 border-t border-white/10 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded cota-disponivel inline-block"></span>
+          <span>Disponível</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded cota-selecionada inline-block"></span>
+          <span>Selecionado</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded cota-indisponivel flex items-center justify-center text-[10px] font-bold text-pink-400/70">✕</span>
+          <span>Indisponível / Pago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade de Números -->
+  <main class="max-w-5xl mx-auto px-4 mt-2">
+    <div id="loading" class="text-center py-16">
+      <div class="inline-block w-10 h-10 border-4 border-yellow-400 border-t-pink-400 rounded-full animate-spin mb-3"></div>
+      <p class="text-slate-300 text-sm">Carregando quadro de números da sorte...</p>
+    </div>
+
+    <div id="grid-numeros" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5 hidden">
+      <!-- Números inseridos via JS -->
+    </div>
+  </main>
+
+  <!-- Barra Flutuante Inferior (Resumo do Carrinho) -->
+  <div id="barra-carrinho" class="fixed bottom-0 left-0 right-0 bg-slate-950/95 border-t border-pink-400/40 backdrop-blur-lg p-4 transform translate-y-full transition-transform duration-300 z-40">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-slate-400">
+          Selecionados (<span id="qtd-selecionada" class="text-pink-400 font-bold">0</span>): 
+          <span id="lista-selecionados" class="text-white font-semibold"></span>
+        </div>
+        <div class="text-xl font-black text-yellow-400" id="total-pagar">R$ 0,00</div>
+      </div>
+      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto btn-gold text-slate-950 font-extrabold px-8 py-3.5 rounded-xl shadow-lg text-sm uppercase tracking-wider cursor-pointer">
+        Avançar para Pagamento ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de Checkout -->
+  <div id="modal-checkout" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-yellow-500/40 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button onclick="fecharModalCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      
+      <span class="text-[11px] uppercase tracking-wider text-pink-400 font-bold">Finalizar Reserva</span>
+      <h3 class="text-xl font-bold text-white mb-4">Seus Dados para o Comprovante</h3>
+      
+      <form id="form-checkout" onsubmit="processarPagamento(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Nome Completo *</label>
+          <input type="text" id="input-nome" required placeholder="Ex: Maria Silva" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">E-mail (onde enviaremos seu cartão com os números) *</label>
+          <input type="email" id="input-email" required placeholder="seuemail@exemplo.com" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">WhatsApp / Telefone *</label>
+          <input type="tel" id="input-telefone" required placeholder="(68) 99999-9999" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+        </div>
+
+        <div class="bg-slate-950/80 rounded-xl p-3.5 border border-emerald-500/30 mt-4">
+          <div class="flex justify-between text-xs text-slate-400 mb-1">
+            <span>Cotas escolhidas:</span>
+            <span id="modal-cotas" class="text-white font-semibold"></span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-yellow-400 pt-2 border-t border-slate-800">
+            <span>Total a pagar:</span>
+            <span id="modal-total"></span>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-pagar" class="w-full btn-gold text-slate-950 font-extrabold py-3.5 rounded-xl mt-2 text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+          Pagar com PIX ou Cartão (Mercado Pago)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT IMPLANTADO
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSqgRznuk4maLXDOB_DzX2A7x45_zX0MtpyZNNZp1MwwqKGgMVXTP5jK294yY0DXc9cQ/exec";
+
+    let valorUnitario = 10.00;
+    let selecionados = new Set();
+
+    async function carregarNumeros() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        
+        if (data.status === "success") {
+          valorUnitario = data.valorUnitario;
+          document.getElementById("valor-unitario-badge").innerText = valorUnitario.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          renderizarGrade(data.numeros);
+        }
+      } catch (err) {
+        document.getElementById("loading").innerHTML = `<p class="text-red-400">Erro ao carregar números. Verifique a conexão.</p>`;
+      }
+    }
+
+    function renderizarGrade(lista) {
+      const grid = document.getElementById("grid-numeros");
+      grid.innerHTML = "";
+      
+      lista.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        
+        if (item.status === "DISPONIVEL") {
+          btn.className = "cota-btn cota-disponivel h-12 rounded-xl font-bold text-sm flex items-center justify-center cursor-pointer";
+          btn.innerText = item.numero;
+          btn.onclick = () => toggleNumero(item.numero, btn);
+        } else {
+          // Vendido ou Reservado exibe com X de indisponível
+          btn.className = "cota-indisponivel h-12 rounded-xl font-bold text-sm flex items-center justify-center";
+          btn.disabled = true;
+          btn.innerHTML = `<span class="opacity-40">${item.numero}</span><span class="absolute text-pink-500 text-lg font-black">✕</span>`;
+        }
+        
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("loading").classList.add("hidden");
+      grid.classList.remove("hidden");
+    }
+
+    function toggleNumero(num, btn) {
+      if (selecionados.has(num)) {
+        selecionados.delete(num);
+        btn.classList.remove("cota-selecionada");
+        btn.classList.add("cota-disponivel");
+      } else {
+        selecionados.add(num);
+        btn.classList.remove("cota-disponivel");
+        btn.classList.add("cota-selecionada");
+      }
+      atualizarBarraCarrinho();
+    }
+
+    function atualizarBarraCarrinho() {
+      const barra = document.getElementById("barra-carrinho");
+      const arr = Array.from(selecionados).sort();
+      
+      if (arr.length > 0) {
+        barra.classList.remove("translate-y-full");
+        document.getElementById("qtd-selecionada").innerText = arr.length;
+        document.getElementById("lista-selecionados").innerText = arr.join(", ");
+        const total = (arr.length * valorUnitario).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        document.getElementById("total-pagar").innerText = total;
+      } else {
+        barra.classList.add("translate-y-full");
+      }
+    }
+
+    function abrirModalCheckout() {
+      const arr = Array.from(selecionados).sort();
+      document.getElementById("modal-cotas").innerText = arr.join(", ");
+      document.getElementById("modal-total").innerText = (arr.length * valorUnitario).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      document.getElementById("modal-checkout").classList.remove("hidden");
+      document.getElementById("modal-checkout").classList.add("flex");
+    }
+
+    function fecharModalCheckout() {
+      document.getElementById("modal-checkout").classList.add("hidden");
+      document.getElementById("modal-checkout").classList.remove("flex");
+    }
+
+    async function processarPagamento(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-pagar");
+      btn.disabled = true;
+      btn.innerText = "Gerando pagamento seguro...";
+
+      const payload = {
+        acao: "criar_pagamento",
+        nome: document.getElementById("input-nome").value,
+        email: document.getElementById("input-email").value,
+        telefone: document.getElementById("input-telefone").value,
+        numeros: Array.from(selecionados).sort()
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status === "success" && data.init_point) {
+          // Redireciona para o ambiente seguro do Mercado Pago (PIX Copia e Cola, Crédito ou Débito)
+          window.location.href = data.init_point;
+        } else {
+          alert(data.message || "Erro ao iniciar pagamento. Tente novamente.");
+          fecharModalCheckout();
+          carregarNumeros(); // Atualiza a grade caso alguém tenha comprado antes
+        }
+      } catch (err) {
+        alert("Falha de comunicação com o servidor.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Pagar com PIX ou Cartão (Mercado Pago)";
+      }
+    }
+
+    carregarNumeros();
+  </script>
+</body>
+</html>
