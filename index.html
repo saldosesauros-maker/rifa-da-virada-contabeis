@@ -113,6 +113,27 @@
     </div>
   </header>
 
+  <!-- Banner de Aguardando Confirmação de PIX (aparece automaticamente após gerar pagamento) -->
+  <div id="banner-aguardando-pix" class="hidden max-w-5xl mx-auto px-4 pt-4 relative z-20">
+    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 border-3 border-amber-500 border-t-pink-600 rounded-full animate-spin shrink-0"></div>
+        <div class="text-xs sm:text-sm text-zinc-800">
+          <strong>Aguardando confirmação automática do seu pagamento...</strong>
+          <span class="block text-stone-600 text-xs">Assim que o PIX ou Cartão for pago, esta tela confirmará automaticamente!</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="link-reabrir-mp" href="#" target="_blank" rel="noopener noreferrer" class="bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs">
+          Abrir Tela de Pagamento
+        </a>
+        <button onclick="cancelarMonitoramentoPagamento()" class="text-stone-500 hover:text-zinc-900 text-xs font-bold px-2 py-1 cursor-pointer">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Banner Principal -->
   <section class="max-w-5xl mx-auto px-4 pt-6 pb-4 relative z-10">
     <div class="rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/70 p-6 sm:p-8 shadow-xl shadow-amber-900/5 relative overflow-hidden">
@@ -254,9 +275,12 @@
         Pagamento Confirmado!
       </span>
 
-      <h3 class="font-title text-2xl font-black gold-text mb-3">
+      <h3 class="font-title text-2xl font-black gold-text mb-2">
         Feliz Ano Novo & Boa Sorte!
       </h3>
+
+      <p id="sucesso-numeros-badge" class="hidden text-xs font-extrabold text-pink-700 bg-pink-50 border border-pink-200 rounded-full px-3 py-1 mb-3 inline-block">
+      </p>
 
       <p class="text-sm text-stone-700 leading-relaxed mb-4">
         Que este novo ciclo chegue trazendo saúde, prosperidade, conquistas e portas abertas para todos os seus sonhos! ✨
@@ -273,12 +297,12 @@
   </div>
 
   <script>
-    // URL atualizada da implantação do Google Apps Script
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyAc41079nh1BcCa3w5XX9MmzIJtCpyNo3ZVbGIAgWkduexmF76FcWEZeKXZkjetZ-UHQ/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwN774LU4T1WvHIBV6ns9YUx6WpAtKBpOqTtu9xAem8/exec";
 
     let precoUnitario = 3.00;
     let precoPar = 5.00;
     let selecionados = new Set();
+    let intervaloPolling = null;
 
     function dispararFogosSutis(elemento) {
       if (typeof confetti !== "function") return;
@@ -302,8 +326,8 @@
     function dispararFogosCelebracao() {
       if (typeof confetti !== "function") return;
       confetti({
-        particleCount: 55,
-        spread: 70,
+        particleCount: 80,
+        spread: 85,
         origin: { y: 0.6 },
         colors: ['#d4af37', '#fde047', '#ec4899', '#10b981', '#ffffff']
       });
@@ -319,7 +343,7 @@
       const loadingDiv = document.getElementById("loading");
       
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
+        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
         const data = await res.json();
         
         if (data.status === "success") {
@@ -424,6 +448,27 @@
       document.getElementById("modal-checkout").classList.remove("flex");
     }
 
+    function exibirModalSucessoMotivacional(numerosConfirmados) {
+      pararMonitoramentoPagamento();
+      localStorage.removeItem("rifa_venda_pendente");
+      localStorage.removeItem("rifa_venda_url");
+      document.getElementById("banner-aguardando-pix").classList.add("hidden");
+
+      selecionados.clear();
+      atualizarBarraCarrinho();
+
+      if (numerosConfirmados) {
+        const badge = document.getElementById("sucesso-numeros-badge");
+        badge.innerText = `Seus números: ${numerosConfirmados}`;
+        badge.classList.remove("hidden");
+      }
+
+      document.getElementById("modal-sucesso").classList.remove("hidden");
+      document.getElementById("modal-sucesso").classList.add("flex");
+      setTimeout(dispararFogosCelebracao, 250);
+      carregarNumeros();
+    }
+
     function fecharModalSucesso() {
       document.getElementById("modal-sucesso").classList.add("hidden");
       document.getElementById("modal-sucesso").classList.remove("flex");
@@ -431,13 +476,81 @@
       carregarNumeros();
     }
 
+    function iniciarMonitoramentoPagamento(idVenda, initPoint) {
+      if (!idVenda) return;
+      localStorage.setItem("rifa_venda_pendente", idVenda);
+      if (initPoint) localStorage.setItem("rifa_venda_url", initPoint);
+
+      const banner = document.getElementById("banner-aguardando-pix");
+      const linkReabrir = document.getElementById("link-reabrir-mp");
+      if (initPoint) {
+        linkReabrir.href = initPoint;
+        linkReabrir.classList.remove("hidden");
+      } else {
+        linkReabrir.classList.add("hidden");
+      }
+      banner.classList.remove("hidden");
+
+      pararMonitoramentoPagamento();
+      let tentativas = 0;
+
+      const checarAgora = async () => {
+        tentativas++;
+        if (tentativas > 240) { // Para após ~12 minutos
+          pararMonitoramentoPagamento();
+          return;
+        }
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?acao=verificar_pagamento&idVenda=${encodeURIComponent(idVenda)}&t=${Date.now()}`);
+          const statusData = await res.json();
+          if (statusData && statusData.pago === true) {
+            exibirModalSucessoMotivacional(statusData.numeros);
+          }
+        } catch (e) {
+          // Continua tentando no próximo ciclo
+        }
+      };
+
+      checarAgora();
+      intervaloPolling = setInterval(checarAgora, 3500);
+    }
+
+    function pararMonitoramentoPagamento() {
+      if (intervaloPolling) {
+        clearInterval(intervaloPolling);
+        intervaloPolling = null;
+      }
+    }
+
+    function cancelarMonitoramentoPagamento() {
+      pararMonitoramentoPagamento();
+      localStorage.removeItem("rifa_venda_pendente");
+      localStorage.removeItem("rifa_venda_url");
+      document.getElementById("banner-aguardando-pix").classList.add("hidden");
+    }
+
     function verificarRetornoPagamento() {
       const params = new URLSearchParams(window.location.search);
       const status = params.get("status") || params.get("collection_status");
+      const idVendaUrl = params.get("idVenda") || params.get("external_reference");
+
       if (status === "approved") {
-        document.getElementById("modal-sucesso").classList.remove("hidden");
-        document.getElementById("modal-sucesso").classList.add("flex");
-        setTimeout(dispararFogosCelebracao, 300);
+        if (idVendaUrl) {
+          fetch(`${APPS_SCRIPT_URL}?acao=verificar_pagamento&idVenda=${encodeURIComponent(idVendaUrl)}`)
+            .then(r => r.json())
+            .then(d => exibirModalSucessoMotivacional(d.numeros))
+            .catch(() => exibirModalSucessoMotivacional(""));
+        } else {
+          exibirModalSucessoMotivacional("");
+        }
+        return;
+      }
+
+      // Se houver um pagamento iniciado recentemente no navegador, continua monitorando automaticamente
+      const vendaPendente = idVendaUrl || localStorage.getItem("rifa_venda_pendente");
+      const urlSalva = localStorage.getItem("rifa_venda_url");
+      if (vendaPendente) {
+        iniciarMonitoramentoPagamento(vendaPendente, urlSalva);
       }
     }
 
@@ -463,7 +576,15 @@
         const data = await res.json();
 
         if (data.status === "success" && data.init_point) {
-          window.location.href = data.init_point;
+          fecharModalCheckout();
+          iniciarMonitoramentoPagamento(data.idVenda, data.init_point);
+
+          // Abre o Mercado Pago em nova aba para que a aba da rifa continue detectando o PIX em tempo real
+          const novaAba = window.open(data.init_point, "_blank");
+          if (!novaAba || novaAba.closed || typeof novaAba.closed === "undefined") {
+            // Fallback se o navegador bloquear pop-up (ex: celular)
+            window.location.href = data.init_point;
+          }
         } else {
           alert(data.message || "Erro ao iniciar pagamento. Tente novamente.");
           fecharModalCheckout();
@@ -476,6 +597,16 @@
         btn.innerText = "Pagar com PIX ou Cartão (Mercado Pago)";
       }
     }
+
+    // Quando o usuário volta para a aba do site no celular/PC após pagar no app do banco, verifica imediatamente
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        const vendaPendente = localStorage.getItem("rifa_venda_pendente");
+        if (vendaPendente && !intervaloPolling) {
+          iniciarMonitoramentoPagamento(vendaPendente, localStorage.getItem("rifa_venda_url"));
+        }
+      }
+    });
 
     carregarNumeros();
     verificarRetornoPagamento();
