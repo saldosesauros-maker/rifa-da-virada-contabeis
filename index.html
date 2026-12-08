@@ -87,23 +87,23 @@
   <div class="fixed -top-16 -left-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
   <div class="fixed -top-16 -right-16 w-64 h-64 gold-foil-corner pointer-events-none z-0"></div>
 
-  <!-- Cabeçalho -->
-  <header class="border-b border-amber-300/60 bg-white/80 backdrop-blur-md sticky top-0 z-30 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <!-- Cabeçalho Principal -->
+  <header id="main-header" class="border-b border-amber-300/60 bg-white/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full glitter-dark flex items-center justify-center text-xl shadow-md">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full glitter-dark flex items-center justify-center text-lg sm:text-xl shadow-md">
           🥂
         </div>
         <div>
           <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-            <span class="text-[11px] uppercase tracking-widest text-pink-600 font-bold">1ª Turma de Ciências Contábeis • UFAC</span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-pink-600 font-bold">1ª Turma de Ciências Contábeis • UFAC</span>
           </div>
-          <h1 class="font-title text-2xl sm:text-3xl font-black gold-text tracking-wider leading-none mt-0.5">RIFA DA VIRADA</h1>
+          <h1 class="font-title text-xl sm:text-3xl font-black gold-text tracking-wider leading-none mt-0.5">RIFA DA VIRADA</h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 bg-amber-50/90 border border-amber-300/80 px-4 py-1.5 rounded-full shadow-xs">
+      <div class="flex items-center gap-2 bg-amber-50/90 border border-amber-300/80 px-3.5 py-1 rounded-full shadow-xs">
         <span class="text-xs text-stone-700 font-bold">1 número:</span>
         <span class="text-sm font-extrabold text-emerald-700">R$ 3,00</span>
         <span class="text-amber-400">|</span>
@@ -113,7 +113,7 @@
     </div>
   </header>
 
-  <!-- Banner de Aguardando Confirmação de PIX (aparece automaticamente após gerar pagamento) -->
+  <!-- Banner de Aguardando Confirmação de PIX -->
   <div id="banner-aguardando-pix" class="hidden max-w-5xl mx-auto px-4 pt-4 relative z-20">
     <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
       <div class="flex items-center gap-3">
@@ -134,21 +134,27 @@
     </div>
   </div>
 
-  <!-- Banner Principal -->
-  <section class="max-w-5xl mx-auto px-4 pt-6 pb-4 relative z-10">
-    <div class="rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/70 p-6 sm:p-8 shadow-xl shadow-amber-900/5 relative overflow-hidden">
+  <!-- Banner Principal (sobe normalmente ao rolar) -->
+  <section class="max-w-5xl mx-auto px-4 pt-5 pb-3 relative z-10">
+    <div class="rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/70 p-5 sm:p-7 shadow-xl shadow-amber-900/5 relative overflow-hidden">
       <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-amber-200/30 blur-xl pointer-events-none"></div>
       <div class="absolute right-24 top-4 w-20 h-20 rounded-full bg-pink-200/30 blur-lg pointer-events-none"></div>
 
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div class="max-w-2xl">
-          <span class="inline-block bg-pink-100 text-pink-700 border border-pink-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            ✨ Edição Especial de Formatura
-          </span>
-          <h2 class="font-title text-2xl sm:text-3xl font-extrabold text-zinc-900 leading-tight mb-2">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="inline-block bg-pink-100 text-pink-700 border border-pink-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              ✨ Edição Especial de Formatura
+            </span>
+            <a href="https://wa.me/5568999816141?text=Ol%C3%A1%2C%20tive%20um%20problema%20com%20a%20compra%20da%20Rifa%20da%20Virada." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-full transition">
+              <span>💬</span>
+              <span>Suporte / Relatar Erro</span>
+            </a>
+          </div>
+          <h2 class="font-title text-xl sm:text-3xl font-extrabold text-zinc-900 leading-tight mb-2">
             Vire o ano com sorte e celebre nossa conquista!
           </h2>
-          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+          <p class="text-xs sm:text-base text-stone-600 leading-relaxed">
             Selecione seus números da sorte no painel abaixo (<strong>1 por R$ 3,00</strong> ou <strong>2 por R$ 5,00</strong>). Assim que o pagamento via <strong>PIX ou Cartão</strong> for confirmado, seus números são travados automaticamente e você recebe seu cartão comprovante por e-mail.
           </p>
         </div>
@@ -159,37 +165,47 @@
           <span class="text-[11px] font-semibold text-pink-600">Contábeis UFAC</span>
         </div>
       </div>
-      
-      <!-- Legenda -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-4 border-t border-amber-200/70 text-xs font-semibold text-stone-700">
-        <div class="flex flex-wrap items-center gap-5">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg cota-disponivel inline-block"></span>
-            <span>Disponível</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg cota-selecionada inline-block"></span>
-            <span>Selecionado por você</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg cota-indisponivel flex items-center justify-center text-xs font-black text-pink-500">✕</span>
-            <span>Indisponível / Vendido</span>
-          </div>
-        </div>
-
-        <a href="https://wa.me/5568999816141?text=Ol%C3%A1%2C%20tive%20um%20problema%20com%20a%20compra%20da%20Rifa%20da%20Virada." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-full transition">
-          <span>💬</span>
-          <span>Fale Conosco / Relatar Erro</span>
-        </a>
-      </div>
     </div>
   </section>
 
+  <!-- Barra Fixa de Legenda + Filtro (acopla no cabeçalho ao rolar) -->
+  <div id="barra-legenda-fixa" class="sticky z-20 bg-white/90 backdrop-blur-md border-y border-amber-300/70 shadow-sm transition-all">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-stone-700">
+      
+      <!-- Legendas -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-md cota-disponivel inline-block"></span>
+          <span>Disponível <strong id="contador-disponiveis" class="text-emerald-700"></strong></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-md cota-selecionada inline-block"></span>
+          <span>Selecionado</span>
+        </div>
+        <div id="legenda-indisponivel" class="flex items-center gap-1.5 transition-opacity">
+          <span class="w-5 h-5 rounded-md cota-indisponivel flex items-center justify-center text-[10px] font-black text-pink-500">✕</span>
+          <span>Vendido</span>
+        </div>
+      </div>
+
+      <!-- Botão de Filtro: Somente Disponíveis -->
+      <button type="button" id="btn-filtro-disponiveis" onclick="alternarFiltroDisponiveis()" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400 bg-amber-50/90 hover:bg-amber-100 text-zinc-800 font-bold text-xs transition cursor-pointer shadow-xs">
+        <span id="icone-filtro" class="w-3.5 h-3.5 rounded-sm border border-amber-600 bg-white flex items-center justify-center text-[10px] text-white transition">✓</span>
+        <span id="texto-filtro">Mostrar só disponíveis</span>
+      </button>
+
+    </div>
+  </div>
+
   <!-- Grade de Números -->
-  <main class="max-w-5xl mx-auto px-4 mt-3 relative z-10">
+  <main class="max-w-5xl mx-auto px-4 mt-4 relative z-10">
     <div id="loading" class="bg-white/80 border border-amber-200 rounded-2xl text-center py-14 px-4 shadow-sm">
       <div class="inline-block w-10 h-10 border-4 border-amber-400 border-t-pink-500 rounded-full animate-spin mb-3"></div>
       <p class="text-stone-700 font-semibold text-sm">Carregando números da sorte...</p>
+    </div>
+
+    <div id="aviso-sem-disponiveis" class="hidden bg-white/90 border border-amber-300 rounded-2xl text-center py-10 px-4 shadow-sm">
+      <p class="text-zinc-800 font-bold text-sm">Todos os números já foram vendidos! 🎉</p>
     </div>
 
     <div id="grid-numeros" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5 hidden">
@@ -261,7 +277,7 @@
     </div>
   </div>
 
-  <!-- Modal de Pós-Compra / Mensagem Motivacional de Ano Novo -->
+  <!-- Modal de Pós-Compra -->
   <div id="modal-sucesso" class="fixed inset-0 bg-zinc-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white border-2 border-amber-400 rounded-3xl max-w-md w-full p-7 text-center relative shadow-2xl overflow-hidden">
       <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-200/40 rounded-full blur-xl pointer-events-none"></div>
@@ -302,7 +318,21 @@
     let precoUnitario = 3.00;
     let precoPar = 5.00;
     let selecionados = new Set();
+    let todosNumeros = [];
+    let filtrarSoDisponiveis = false;
     let intervaloPolling = null;
+
+    // Calcula a altura exata do cabeçalho (seja no celular ou desktop) para colar a barra de legenda logo abaixo
+    function ajustarPosicaoBarraFixa() {
+      const header = document.getElementById("main-header");
+      const barraLegenda = document.getElementById("barra-legenda-fixa");
+      if (header && barraLegenda) {
+        barraLegenda.style.top = `${header.offsetHeight}px`;
+      }
+    }
+
+    window.addEventListener("resize", ajustarPosicaoBarraFixa);
+    window.addEventListener("DOMContentLoaded", ajustarPosicaoBarraFixa);
 
     function dispararFogosSutis(elemento) {
       if (typeof confetti !== "function") return;
@@ -349,7 +379,8 @@
         if (data.status === "success") {
           if (data.precoUnitario) precoUnitario = data.precoUnitario;
           if (data.precoPar) precoPar = data.precoPar;
-          renderizarGrade(data.numeros);
+          todosNumeros = data.numeros || [];
+          renderizarGrade();
         } else {
           loadingDiv.innerHTML = `<p class="text-red-600 font-bold text-sm">Erro retornado pelo servidor: ${data.message || 'Erro desconhecido'}</p>`;
         }
@@ -361,16 +392,68 @@
       }
     }
 
-    function renderizarGrade(lista) {
+    function alternarFiltroDisponiveis() {
+      filtrarSoDisponiveis = !filtrarSoDisponiveis;
+
+      const btn = document.getElementById("btn-filtro-disponiveis");
+      const icone = document.getElementById("icone-filtro");
+      const legendaVendido = document.getElementById("legenda-indisponivel");
+
+      btn.setAttribute("aria-pressed", filtrarSoDisponiveis);
+
+      if (filtrarSoDisponiveis) {
+        btn.classList.remove("bg-amber-50/90", "text-zinc-800", "border-amber-400");
+        btn.classList.add("bg-zinc-900", "text-amber-300", "border-zinc-900");
+        icone.classList.remove("bg-white", "text-white", "border-amber-600");
+        icone.classList.add("bg-pink-500", "text-white", "border-pink-500");
+        legendaVendido.classList.add("opacity-35");
+      } else {
+        btn.classList.add("bg-amber-50/90", "text-zinc-800", "border-amber-400");
+        btn.classList.remove("bg-zinc-900", "text-amber-300", "border-zinc-900");
+        icone.classList.add("bg-white", "text-white", "border-amber-600");
+        icone.classList.remove("bg-pink-500", "text-white", "border-pink-500");
+        legendaVendido.classList.remove("opacity-35");
+      }
+
+      renderizarGrade();
+    }
+
+    function renderizarGrade() {
       const grid = document.getElementById("grid-numeros");
+      const avisoVazio = document.getElementById("aviso-sem-disponiveis");
       grid.innerHTML = "";
+
+      // Atualiza contador de disponíveis na legenda
+      const totalDisponiveis = todosNumeros.filter(item => item.status === "DISPONIVEL").length;
+      document.getElementById("contador-disponiveis").innerText = `(${totalDisponiveis})`;
+
+      // Remove da seleção caso algum número tenha sido vendido nesse meio-tempo
+      const mapaStatus = new Map(todosNumeros.map(i => [i.numero, i.status]));
+      for (const num of Array.from(selecionados)) {
+        if (mapaStatus.get(num) !== "DISPONIVEL") {
+          selecionados.delete(num);
+        }
+      }
+      atualizarBarraCarrinho();
+
+      // Filtra a lista se o botão "Mostrar só disponíveis" estiver ativo
+      const listaExibida = filtrarSoDisponiveis
+        ? todosNumeros.filter(item => item.status === "DISPONIVEL")
+        : todosNumeros;
+
+      if (listaExibida.length === 0) {
+        avisoVazio.classList.remove("hidden");
+      } else {
+        avisoVazio.classList.add("hidden");
+      }
       
-      lista.forEach(item => {
+      listaExibida.forEach(item => {
         const btn = document.createElement("button");
         btn.type = "button";
         
         if (item.status === "DISPONIVEL") {
-          btn.className = "cota-btn cota-disponivel h-12 rounded-xl font-extrabold text-sm flex items-center justify-center cursor-pointer";
+          const jaSelecionado = selecionados.has(item.numero);
+          btn.className = `cota-btn ${jaSelecionado ? "cota-selecionada" : "cota-disponivel"} h-12 rounded-xl font-extrabold text-sm flex items-center justify-center cursor-pointer`;
           btn.innerText = item.numero;
           btn.onclick = () => toggleNumero(item.numero, btn);
         } else {
@@ -384,6 +467,7 @@
 
       document.getElementById("loading").classList.add("hidden");
       grid.classList.remove("hidden");
+      ajustarPosicaoBarraFixa();
     }
 
     function toggleNumero(num, btn) {
@@ -496,7 +580,7 @@
 
       const checarAgora = async () => {
         tentativas++;
-        if (tentativas > 240) { // Para após ~12 minutos
+        if (tentativas > 240) {
           pararMonitoramentoPagamento();
           return;
         }
@@ -506,9 +590,7 @@
           if (statusData && statusData.pago === true) {
             exibirModalSucessoMotivacional(statusData.numeros);
           }
-        } catch (e) {
-          // Continua tentando no próximo ciclo
-        }
+        } catch (e) {}
       };
 
       checarAgora();
@@ -546,7 +628,6 @@
         return;
       }
 
-      // Se houver um pagamento iniciado recentemente no navegador, continua monitorando automaticamente
       const vendaPendente = idVendaUrl || localStorage.getItem("rifa_venda_pendente");
       const urlSalva = localStorage.getItem("rifa_venda_url");
       if (vendaPendente) {
@@ -579,10 +660,8 @@
           fecharModalCheckout();
           iniciarMonitoramentoPagamento(data.idVenda, data.init_point);
 
-          // Abre o Mercado Pago em nova aba para que a aba da rifa continue detectando o PIX em tempo real
           const novaAba = window.open(data.init_point, "_blank");
           if (!novaAba || novaAba.closed || typeof novaAba.closed === "undefined") {
-            // Fallback se o navegador bloquear pop-up (ex: celular)
             window.location.href = data.init_point;
           }
         } else {
@@ -598,7 +677,6 @@
       }
     }
 
-    // Quando o usuário volta para a aba do site no celular/PC após pagar no app do banco, verifica imediatamente
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         const vendaPendente = localStorage.getItem("rifa_venda_pendente");
